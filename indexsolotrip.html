@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itinerary Solo Trip</title>
+<meta name="claude:search" content="Itinerary perjalanan rombongan empat hari bergaya aplikasi trip planner: tab per hari, timeline bergaris putus-putus dengan kartu aktivitas berikon, jam di kanan. Ada info kereta lengkap, daftar peserta, dan barang yang perlu dibawa. Dioptimalkan untuk dibuka di HP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--card:light-dark(#ffffff,#1a221f);--ink:light-dark(#15201b,#e8f0ec);--soft:light-dark(#6c7a73,#9fb0a7);--line:light-dark(#d6dedb,#2c3a34);--acc:light-dark(#139a7a,#3fcca6);--deep:#1d4a3c;--shadow:0 2px 4px light-dark(rgba(20,40,32,.05),rgba(0,0,0,.3)),0 8px 24px light-dark(rgba(20,40,32,.10),rgba(0,0,0,.35)),0 0 0 1px light-dark(rgba(20,40,32,.05),rgba(255,255,255,.05))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding:0 16px 48px}
+h1,h2,h3{margin:0;line-height:1.15}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{padding:22px 0 6px}
+.top h1{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.top p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.sum div{background:var(--deep);color:#fff;border-radius:16px;padding:12px}
+.sum b{display:block;font-size:22px;font-weight:700;line-height:1.1}
+.sum span{font-size:12.5px;color:#bfe0d4;line-height:1.3;display:block;margin-top:2px}
+.tabs{position:sticky;top:0;z-index:10;background:var(--bg);margin:14px -16px 0;padding:6px 16px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:1 0 auto;min-width:64px;text-align:center;text-decoration:none;color:var(--soft);padding:10px 8px 12px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a b{display:block;font-size:15px;font-weight:700}
+.tabs a span{font-size:12.5px}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+.tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:8px}
+</style>
+<header class="top">
+  <h1>Solo Trip</h1>
+  <p>Jumat 18 sampai Senin 21 Desember 2026 · Rumah Atsiri, Tawangmangu &amp; Solo</p>
+  <div class="sum">
+    <div><b>18</b><span>peserta whole trip</span></div>
+    <div><b>13 + 5</b><span>dewasa + anak</span></div>
+    <div><b>+2</b><span>Adam &amp; Cima, di Atsiri saja</span></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Hari">
+  <a href="#hari-1"><b>Day 1</b><span>Jum, 18 Des</span></a>
+  <a href="#hari-2"><b>Day 2</b><span>Sab, 19 Des</span></a>
+  <a href="#hari-3"><b>Day 3</b><span>Min, 20 Des</span></a>
+  <a href="#hari-4"><b>Day 4</b><span>Sen, 21 Des</span></a>
+  <a href="#info"><b>Info</b><span>peserta &amp; bawaan</span></a>
+</nav>
+
+<style>
+.view{display:none;padding-top:18px}
+.view.on{display:block}
+.vh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.vh h2{font-size:20px;font-weight:700}
+.vh span{color:var(--soft);font-size:13.5px;text-align:right}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{position:relative;padding-left:30px;margin-bottom:12px}
+.tl li::before{content:"";position:absolute;left:7px;top:0;bottom:-12px;border-left:2px dashed var(--line)}
+.tl li:last-child::before{bottom:50%}
+.tl li:first-child::before{top:50%}
+.tl li::after{content:"";position:absolute;left:1px;top:calc(50% - 7px);width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.tl li.key::after{background:var(--acc);border-color:var(--acc)}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start}
+.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.hd h3{font-size:15px;font-weight:700}
+.hd time{font-size:12.5px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.card p{margin:3px 0 0;color:var(--soft);font-size:13.5px}
+.card p strong{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:12.5px;font-weight:500;padding:5px 9px;border-radius:999px;background:light-dark(#f1f4f3,#232d29)}
+.opt{display:inline-block;font-size:11.5px;font-weight:600;color:var(--acc);margin-left:4px}
+.train{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid light-dark(#edf2ef,#26352e)}
+.train div:last-child{text-align:right}
+.train b{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.train small{display:block;color:var(--soft);font-size:12.5px;line-height:1.3}
+.train i{font-style:normal;font-size:12px;color:var(--soft);text-align:center;white-space:nowrap}
+.trow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid light-dark(#edf2ef,#26352e);font-size:13.5px}
+.trow:first-of-type{margin-top:8px}
+.trow b{font-variant-numeric:tabular-nums}
+.trow span{color:var(--soft);text-align:right}
+.c1{background:#e8dcfb;color:#7346c7}.c2{background:#fde1d6;color:#d4552c}.c3{background:#d7f3e1;color:#1f9452}.c4{background:#dbe2fb;color:#4058c8}.c5{background:#fdf0cc;color:#b07b00}.c6{background:#d6eff5;color:#1b86a0}.c7{background:#fadbe6;color:#c43c6e}
+</style>
+<main id="days"></main>
+
+<style>
+.box{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.box h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.box > p{margin:0 0 10px;color:var(--soft);font-size:13.5px}
+.must{list-style:none;margin:0;padding:0}
+.must li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid light-dark(#edf2ef,#26352e);align-items:center}
+.must li:first-child{border-top:0;padding-top:2px}
+.must .ic{width:36px;height:36px;border-radius:11px}
+.must .ic svg{width:18px;height:18px}
+.must b{display:block;font-size:14.5px}
+.must span{color:var(--soft);font-size:13.5px}
+.ppl{list-style:none;margin:0;padding:0}
+.ppl li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid light-dark(#edf2ef,#26352e)}
+.ppl li:first-child{border-top:0}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.ppl b{font-weight:600;font-size:14.5px;flex:1}
+.ppl small{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:#fdf0cc;color:#8a5f00}
+.foot{color:var(--soft);font-size:12.5px;margin-top:6px}
+</style>
+<section class="view" id="v-info" aria-label="Info">
+  <div class="vh"><h2>Info penting</h2><span>baca sebelum berangkat</span></div>
+  <div class="box">
+    <h3>Yang perlu dibawa</h3>
+    <ul class="must" id="must"></ul>
+  </div>
+  <div class="box">
+    <h3>Info kereta</h3>
+    <p>Rangkuman semua kereta di trip ini.</p>
+    <div id="trains"></div>
+    <p class="foot">Siapkan KTP/identitas untuk boarding. Untuk 21 Des, jadwal masih opsi, cek lagi di aplikasi Access by KAI sebelum pesan.</p>
+  </div>
+  <div class="box">
+    <h3>Peserta whole trip</h3>
+    <p>18 orang: 13 dewasa, 5 anak.</p>
+    <ul class="ppl" id="ppl"></ul>
+  </div>
+  <div class="box">
+    <h3>Hanya di Rumah Atsiri</h3>
+    <p>18 sampai 20 Des. Jalan sendiri dari Jogja, tidak ikut ke Solo.</p>
+    <ul class="ppl" id="ppl2"></ul>
+  </div>
+</section>
+
+</div>
+
+<script>
+{
+const I={
+train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>',
+van:'<path d="M3 16V8a2 2 0 0 1 2-2h10l5 5v5h-2"/><path d="M3 16h2M9 16h6M15 6v5h5"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+food:'<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3 4-3 7h3"/>',
+coffee:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/>',
+leaf:'<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l7-7"/>',
+bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/>',
+moon:'<path d="M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z"/>',
+pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+boot:'<path d="M6 3h6v8l6 3a3 3 0 0 1 3 3v2H4V3z"/><path d="M4 19h17M12 7h-3M12 11h-3"/>',
+bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+art:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 21a2 2 0 0 1 0-4h2a3 3 0 0 0 3-3"/>',
+glass:'<path d="M7 3h10l-1 8a4 4 0 0 1-8 0z"/><path d="M12 15v6M8 21h8"/>',
+id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h3"/>',
+swim:'<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 14l3-3-2-2 4-3 3 3"/><circle cx="17" cy="6" r="1.5"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+const days=[
+{id:'hari-1',h:'Jumat, 18 Des',s:'Jakarta → Solo → Tawangmangu',items:[
+ {t:'05.30 – 05.45',n:'Standby di Stasiun Gambir',d:'Rombongan kereta kumpul. Nat, Hari &amp; Rendha berangkat naik mobil.',i:'pin',c:'c1',k:1},
+ {t:'06.10 – 13.32',n:'Kereta Argo Semeru',i:'train',c:'c1',k:1,tr:['06.10','Gambir, Jakarta','± 7 jam 22 mnt','13.32','Solo Balapan']},
+ {t:'13.32 – 13.50',n:'Pickup di Solo Balapan',d:'2 Hiace standby di stasiun.',i:'van',c:'c4'},
+ {t:'14.00 – 14.45',n:'Makan siang',d:'Nini Thowong',i:'food',c:'c2'},
+ {t:'14.45 – 15.30',n:'Coffee stop',ch:['Loske','Sekutu','Nyah Lemu'],i:'coffee',c:'c5'},
+ {t:'15.30 – 16.30',n:'Perjalanan ke Rumah Atsiri',d:'Tawangmangu',i:'van',c:'c4'},
+ {t:'18.00 – 20.00',n:'Dinner di Rumah Atsiri',d:'Nasi liwet sebakul + menu à la carte Atsiri.',i:'food',c:'c2'},
+ {t:'20.00',n:'Free time &amp; istirahat',i:'bed',c:'c6'}]},
+{id:'hari-2',h:'Sabtu, 19 Des',s:'Rumah Atsiri &amp; Atsiri Jawa',items:[
+ {t:'09.00 – 09.45',n:'Quick breakfast',d:'Untuk yang butuh sarapan.',i:'food',c:'c2'},
+ {t:'09.45 – 11.15',n:'Garden &amp; museum tour',d:'Anak-anak bisa ikut tur atau dibawa ke workshop, bebas pilih.',i:'leaf',c:'c3'},
+ {t:'11.15 – 11.30',n:'Ke Atsiri Jawa',d:'Shuttle mobil bolak-balik.',i:'van',c:'c4'},
+ {t:'11.45 – 12.30',n:'Lunch tata tumpeng',d:'Di Atsiri Jawa. Anak-anak menu terpisah (à la carte).',i:'food',c:'c2'},
+ {t:'12.30 – 15.00',n:'Aktivitas Atsiri Jawa',o:'opsional',ch:['Herbal tea workshop','Racik raksi','Ngecanting','Beksan / yoga Jawa','Pijit','Bengong','Berenang'],d:'<strong>Pijit</strong> maks. 4 orang: Alice, Bedjo, Audrey, Rendha. <strong>Berenang:</strong> airnya dingin banget.',i:'leaf',c:'c3'},
+ {t:'15.00 – 15.20',n:'Kembali ke Rumah Atsiri',d:'Shuttle per kloter.',i:'van',c:'c4'},
+ {t:'15.30 – 16.00',n:'Artsiri Space',d:'Kunjungan bareng.',i:'art',c:'c7'},
+ {t:'16.00 – 18.00',n:'Free time',d:'Bisa dipakai pijit kloter 2 di Rumah Atsiri.',i:'sun',c:'c6'},
+ {t:'18.30 – 20.00',n:'Birthday &amp; Christmas dinner',d:'BBQ, tukar kado, games. Bawa 1 kado, budget maks. Rp200 ribu, tidak boleh makanan.',i:'gift',c:'c7',k:1},
+ {t:'20.00',n:'Free time &amp; istirahat',d:'<strong>Supper opsional:</strong> Warung Marem Sari.',i:'moon',c:'c6'}]},
+{id:'hari-3',h:'Minggu, 20 Des',s:'Checkout Atsiri → Solo',items:[
+ {t:'06.00 – 07.00',n:'Morning trekking',d:'Cepi + anak-anak &amp; yang mau ikut. Jangan lupa pakai sepatu.',i:'boot',c:'c3'},
+ {t:'08.30 – 09.30',n:'Breakfast',o:'opsional',i:'food',c:'c2'},
+ {t:'10.00 – 11.00',n:'Foto-foto, shopping, checkout',i:'bag',c:'c7'},
+ {t:'11.00 – 11.45',n:'Jalan ke tempat makan siang',i:'van',c:'c4'},
+ {t:'11.45 – 13.00',n:'Lunch',d:'Ayam Goreng Mbak Mul, Karanganyar',i:'food',c:'c2'},
+ {t:'13.00 – 14.00',n:'Perjalanan ke Solo',i:'van',c:'c4'},
+ {t:'14.00 – 15.00',n:'Coffee stop',ch:['Sekutu','Loske','Nyah Lemu'],i:'coffee',c:'c5'},
+ {t:'15.00 – 15.30',n:'Check-in Ayom Java Village',i:'bed',c:'c6',k:1},
+ {t:'15.30 – 18.00',n:'Free time',d:'Bengong, nongkrong.',i:'sun',c:'c6'},
+ {t:'18.00 – 20.00',n:'Dinner',ch:['Take away, makan di villa','Dinner out: Bestik Pak Pur'],i:'food',c:'c2'},
+ {t:'Malam',n:'Supper',o:'opsional',d:'Bakmi Jowo Bu Citro',i:'moon',c:'c6'}]},
+{id:'hari-4',h:'Senin, 21 Des',s:'Opsional day trip ke Jogja',items:[
+ {t:'09.00 – 10.00',n:'In-room breakfast &amp; siap-siap',i:'food',c:'c2'},
+ {t:'Pagi',n:'Berangkat ke Jogja',o:'opsional',d:'Dari Solo Balapan, pilih salah satu:',rows:[['10.40','KA Mataram'],['11.22','KA Sancaka']],i:'train',c:'c1'},
+ {t:'Sore',n:'Balik ke Solo',o:'opsional',d:'Dari Stasiun Yogyakarta, pilih salah satu:',rows:[['15.57','KA Lodaya (tambahan)'],['16.26','KA Malabar'],['17.00','KA Sancaka']],i:'train',c:'c1'}]}
+];
+
+const card=x=>`<li${x.k?' class="key"':''}><div class="card"><div class="ic ${x.c}">${svg(x.i)}</div><div>
+<div class="hd"><h3>${x.n}${x.o?`<span class="opt">${x.o}</span>`:''}</h3><time>${x.t}</time></div>
+${x.d?`<p>${x.d}</p>`:''}
+${x.ch?`<div class="chips">${x.ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
+${x.tr?`<div class="train"><div><b>${x.tr[0]}</b><small>${x.tr[1]}</small></div><i>${x.tr[2]}</i><div><b>${x.tr[3]}</b><small>${x.tr[4]}</small></div></div>`:''}
+${x.rows?x.rows.map(r=>`<div class="trow"><b>${r[0]}</b><span>${r[1]}</span></div>`).join(''):''}
+</div></div></li>`;
+
+document.getElementById('days').innerHTML=days.map(d=>`<section class="view" id="v-${d.id}" aria-label="${d.h}"><div class="vh"><h2>${d.h}</h2><span>${d.s}</span></div><ol class="tl">${d.items.map(card).join('')}</ol></section>`).join('');
+
+const must=[
+ ['boot','c3','Sepatu untuk trekking','Yang mau ikut morning trekking hari Minggu jam 6 pagi, jangan lupa bawa sepatu.'],
+ ['gift','c7','Kado tukar kado','1 kado per orang, budget maks. Rp200 ribu. Tidak boleh makanan.'],
+ ['glass','c5','Alkohol bawa dari Jakarta','Kalau mau minum, siapkan dari Jakarta ya.'],
+ ['swim','c6','Baju renang','Kolam di Atsiri Jawa airnya dingin banget.'],
+ ['id','c4','KTP / identitas','Untuk boarding kereta.']
+];
+document.getElementById('must').innerHTML=must.map(m=>`<li><div class="ic ${m[1]}">${svg(m[0])}</div><div><b>${m[2]}</b><span>${m[3]}</span></div></li>`).join('');
+
+const trains=[
+ ['Jum 18 Des','Argo Semeru','Gambir 06.10 → Solo Balapan 13.32','rombongan'],
+ ['Sen 21 Des','Mataram','Solo Balapan 10.40 → Yogyakarta','opsi pagi'],
+ ['Sen 21 Des','Sancaka','Solo Balapan 11.22 → Yogyakarta','opsi pagi'],
+ ['Sen 21 Des','Lodaya (tambahan)','Yogyakarta 15.57 → Solo','opsi sore'],
+ ['Sen 21 Des','Malabar','Yogyakarta 16.26 → Solo','opsi sore'],
+ ['Sen 21 Des','Sancaka','Yogyakarta 17.00 → Solo','opsi sore']
+];
+document.getElementById('trains').innerHTML=trains.map(t=>`<div class="trow" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>KA ${t[1]}</b><span>${t[0]} · ${t[3]}</span></div><span style="display:block;text-align:left;margin-top:2px">${t[2]}</span></div>`).join('');
+
+const cols=['c1','c2','c3','c4','c5','c6','c7'];
+const people=[["Audrey Jessica"],["Ronald JN Makasutji"],["Nikasius Dirgahayu"],["Panji Eka Putra"],["Inez Karina"],["Laluna Semesta Ekaputra",1],["Marceline Yolanda Widjaja"],["Naiara Putri Tahir",1],["Oreio Putra Tahir",1],["Lucky"],["Adinda Meycy Aksari"],["Jerome Saga Aksara",1],["Iwan"],["Alice Marie Hartono G"],["Dylan Rose Sulaiman",1],["Natasha"],["Rendha"],["Hari"]];
+const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const row=(p,i)=>`<li><span class="av ${cols[i%7]}">${ini(p[0])}</span><b>${p[0]}</b>${p[1]?'<small>anak</small>':''}</li>`;
+document.getElementById('ppl').innerHTML=people.map(row).join('');
+document.getElementById('ppl2').innerHTML=[["Adam"],["Cima"]].map((p,i)=>row(p,i+3)).join('');
+
+const ids=['hari-1','hari-2','hari-3','hari-4','info'];
+function show(){
+  const h=location.hash.slice(1);const cur=ids.includes(h)?h:'hari-1';
+  for(const id of ids){document.getElementById('v-'+id).classList.toggle('on',id===cur)}
+  for(const a of document.querySelectorAll('.tabs a')){const on=a.getAttribute('href')==='#'+cur;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})}
+}
+for(const a of document.querySelectorAll('.tabs a')){a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);try{history.replaceState(null,'','#'+id)}catch(_){location.hash=id}show();window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'})})}
+addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
