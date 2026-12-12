@@ -97,7 +97,16 @@ button{font:inherit;color:inherit}
 .trow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid light-dark(#edf2ef,#26352e);font-size:13.5px}
 .trow:first-of-type{margin-top:8px}
 .trow b{font-variant-numeric:tabular-nums}
-.trow span{color:var(--soft);text-align:right}
+.trow span{color:var(--soft);text-align:right;flex:none}
+.bf{display:grid;gap:8px;margin-top:10px}
+.bf > div{background:light-dark(#f6f8f7,#202b26);border-radius:12px;padding:10px 12px}
+.bf .warn{background:light-dark(#fdf1e6,#2e2419)}
+.bfh{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.bfh b{font-size:13px;color:var(--acc)}
+.bf .warn .bfh b{color:light-dark(#b8461f,#f2a27e)}
+.bfh span{font-weight:600;font-size:14px}
+.bf small{display:block;color:var(--soft);font-size:12.5px;margin-top:1px}
+.bf p{margin:5px 0 0;color:var(--ink);font-size:13px}
 .lk{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:6px 12px;border-radius:999px;background:#fde1d6;color:#b8461f;font-size:13px;font-weight:600;text-decoration:none}
 .lk:focus-visible{outline:2px solid var(--acc)}
 .c1{background:#e8dcfb;color:#7346c7}.c2{background:#fde1d6;color:#d4552c}.c3{background:#d7f3e1;color:#1f9452}.c4{background:#dbe2fb;color:#4058c8}.c5{background:#fdf0cc;color:#b07b00}.c6{background:#d6eff5;color:#1b86a0}.c7{background:#fadbe6;color:#c43c6e}
@@ -157,9 +166,16 @@ button{font:inherit;color:inherit}
   <div class="box"><ul class="acts" id="aj"></ul>
     <p class="note">Beberapa aktivitas minimal 2 orang. Harga per orang.</p></div>
 
+  <h3 class="sec">Di Rumah Atsiri · Tiket masuk</h3>
+  <div class="box"><ul class="acts">
+    <li><div><b>Garden tour</b><small>Sab 19 Des, 09.45</small></div><span>Rp25rb</span></li>
+    <li><div><b>Museum</b><small>Sab 19 Des, 09.45</small></div><span>Rp38,5rb</span></li>
+    <li><div><b>Artsiri Space</b><small>Sab 19 Des, 15.30</small></div><span>Rp45rb</span></li>
+  </ul></div>
+
   <h3 class="sec">Di Rumah Atsiri · Rumah Atsiri Class</h3>
   <div class="box">
-    <p>Workshop aromatic &amp; herbal, beda menu tiap hari.</p>
+    <p>Workshop aromatic &amp; herbal, beda menu tiap hari. <strong>Rp125.000</strong> per workshop.</p>
     <div class="daycls" id="cls"></div>
   </div>
 
@@ -172,7 +188,7 @@ button{font:inherit;color:inherit}
 
   <h3 class="sec">Di Rumah Atsiri · Artsiri Space</h3>
   <div class="box"><ul class="acts">
-    <li><div><b>Tableaux Volatile</b><small>Pameran tunggal Mulyana, kurator Ignatia Nilu. 21 Nov 2026 – 21 Mei 2027.</small></div></li>
+    <li><div><b>Tableaux Volatile</b><small>Pameran tunggal Mulyana, kurator Ignatia Nilu. 21 Nov 2026 – 21 Mei 2027.</small></div><span>Rp45rb</span></li>
     <li><div><b>Capturing Aroma</b><small>Karya residensi Tempa.</small></div></li>
   </ul></div>
 </section>
@@ -220,32 +236,45 @@ swim:'<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4
 };
 const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 
+const BF19=[
+ ['Menu 1','Nasi Goreng Atsiri','Fruit salad · Orange carrot honeydew','Iwan, Marceline, Ronald, Audrey, Panji, Natasha, Rendha'],
+ ['Menu 2','Ginger Cucumber Smoothie','Honey crepe · Orange carrot honeydew','Adinda, Jerome, Dylan (tanpa smoothie), Inez'],
+ ['Menu 3','Garlic Shrimp Poke Bowl','Calamansi chia pudding · Orange carrot honeydew','Lucky, Alice, Laluna'],
+ ['Roti sendiri','','','Oreio, Naiara'],
+ ['Belum pilih','','','Adam, Cima, Nikasius, Hari',1]];
+const BF20=[
+ ['Menu 1','Nasi Rawon','Sliced fruits · Pineapple applemint','Iwan, Alice, Ronald, Audrey (buah diganti chia pudding), Panji, Rendha'],
+ ['Menu 2','Avocado Smoothie','Honey crepe · Pineapple applemint','Lucky, Jerome, Dylan (tanpa smoothie), Marceline, Inez, Natasha'],
+ ['Menu 3','Vegan Poke Bowl','Carrot cake chia pudding · Pineapple applemint','Adinda, Laluna'],
+ ['Roti sendiri','','','Oreio, Naiara'],
+ ['Belum pilih','','','Adam, Cima, Nikasius, Hari',1]];
 const days=[
 {id:'hari-1',h:'Jumat, 18 Des',s:'Jakarta → Solo → Tawangmangu',items:[
  {t:'05.30 – 05.45',n:'Standby di Stasiun Gambir',d:'Rombongan kereta kumpul. Nat, Hari &amp; Rendha berangkat naik mobil.',i:'pin',c:'c1',k:1},
  {t:'06.10 – 13.32',n:'Kereta Argo Semeru',i:'train',c:'c1',k:1,tr:['06.10','Gambir, Jakarta','± 7 jam 22 mnt','13.32','Solo Balapan']},
- {t:'13.32 – 13.50',n:'Pickup di Solo Balapan',d:'2 Hiace standby di stasiun.',i:'van',c:'c4'},
+ {t:'13.32 – 13.50',n:'Pickup di Solo Balapan',d:'2 Hiace standby di stasiun.',rows:[['Hiace 1 · 7 orang','AD 7188 FF'],['Hiace 2 · 8 orang','B 7248 VDA']],i:'van',c:'c4'},
+ {t:'Sebelum lunch',n:'Ambil pesanan Roti Prestasi',d:'Rombongan mobil: Natasha, Hari &amp; Rendha mampir dulu sebelum gabung makan siang.',i:'bag',c:'c7'},
  {t:'14.00 – 14.45',n:'Makan siang',d:'Nini Thowong',i:'food',c:'c2'},
  {t:'14.45 – 15.30',n:'Coffee stop',ch:['Loske','Sekutu','Nyah Lemu'],i:'coffee',c:'c5'},
  {t:'15.30 – 16.30',n:'Perjalanan ke Rumah Atsiri',d:'Tawangmangu',i:'van',c:'c4'},
  {t:'18.00 – 20.00',n:'Dinner di Rumah Atsiri',d:'Nasi liwet sebakul + menu à la carte Atsiri.',i:'food',c:'c2'},
  {t:'20.00',n:'Free time &amp; istirahat',i:'bed',c:'c6'}]},
 {id:'hari-2',h:'Sabtu, 19 Des',s:'Rumah Atsiri &amp; Atsiri Jawa',items:[
- {t:'09.00 – 09.45',n:'Quick breakfast',d:'Untuk yang butuh sarapan.',i:'food',c:'c2'},
- {t:'09.45 – 11.15',n:'Garden &amp; museum tour',d:'Anak-anak bisa ikut tur atau dibawa ke workshop, bebas pilih.',i:'leaf',c:'c3'},
+ {t:'09.00 – 09.45',n:'Quick breakfast',d:'Untuk yang butuh sarapan. Menu sudah dipilih, cek pilihanmu. Nasi goreng standarnya pedas, bilang kalau mau tidak pedas.',bf:BF19,i:'food',c:'c2'},
+ {t:'09.45 – 11.15',n:'Garden &amp; museum tour',d:'Anak-anak bisa ikut tur atau dibawa ke workshop, bebas pilih. Bayar masing-masing:',rows:[['Garden tour','Rp25.000'],['Museum','Rp38.500'],['Rumah Atsiri Class (workshop)','Rp125.000']],i:'leaf',c:'c3'},
  {t:'11.15 – 11.30',n:'Ke Atsiri Jawa',d:'Shuttle mobil bolak-balik.',i:'van',c:'c4'},
  {t:'11.45 – 12.30',n:'Lunch tata tumpeng',d:'Di Atsiri Jawa. Anak-anak menu terpisah (à la carte).',i:'food',c:'c2'},
  {t:'12.30 – 15.00',n:'Aktivitas Atsiri Jawa',o:'opsional',ch:['Herbal tea workshop','Racik raksi','Ngecanting','Beksan / yoga Jawa','Pijit','Bengong','Berenang'],d:'Detail &amp; harga ada di tab Aktivitas. <strong>Pijit</strong> maks. 4 orang: Alice, Bedjo, Audrey, Rendha. <strong>Berenang:</strong> airnya dingin banget, bawa baju renang.',i:'leaf',c:'c3'},
  {t:'15.00 – 15.20',n:'Kembali ke Rumah Atsiri',d:'Shuttle per kloter.',i:'van',c:'c4'},
- {t:'15.30 – 16.00',n:'Artsiri Space',d:'Kunjungan bareng.',i:'art',c:'c7'},
+ {t:'15.30 – 16.00',n:'Artsiri Space',d:'Pameran Tableaux Volatile. Bayar masing-masing:',rows:[['Tiket masuk','Rp45.000']],i:'art',c:'c7'},
  {t:'16.00 – 18.00',n:'Free time',d:'Bisa dipakai pijit kloter 2 di Rumah Atsiri.',i:'sun',c:'c6'},
  {t:'18.30 – 20.00',n:'Birthday &amp; Christmas dinner',d:'BBQ, tukar kado, games. Bawa 1 kado, budget maks. Rp200 ribu, tidak boleh makanan.',i:'gift',c:'c7',k:1},
  {t:'20.00',n:'Free time &amp; istirahat',d:'<strong>Supper opsional:</strong> Warung Marem Sari.',i:'moon',c:'c6'}]},
 {id:'hari-3',h:'Minggu, 20 Des',s:'Checkout Atsiri → Solo',items:[
  {t:'06.00 – 07.00',n:'Morning trekking',d:'Cepi + anak-anak &amp; yang mau ikut. Jangan lupa pakai sepatu.',i:'boot',c:'c3'},
- {t:'08.30 – 09.30',n:'Breakfast',o:'opsional',i:'food',c:'c2'},
+ {t:'08.30 – 09.30',n:'Breakfast',o:'opsional',d:'Menu sudah dipilih, cek pilihanmu.',bf:BF20,i:'food',c:'c2'},
  {t:'10.00 – 11.00',n:'Foto-foto, shopping, checkout',i:'bag',c:'c7'},
- {t:'11.00 – 11.45',n:'Jalan ke tempat makan siang',i:'van',c:'c4'},
+ {t:'11.00 – 11.45',n:'Jalan ke tempat makan siang',d:'Naik Hiace dari Rumah Atsiri.',rows:[['Hiace 1 · 7 orang','AD 7188 FF'],['Hiace 2 · 8 orang','AB 7036 NN']],i:'van',c:'c4'},
  {t:'11.45 – 13.00',n:'Lunch',d:'Ayam Goreng Mbak Mul, Karanganyar',i:'food',c:'c2'},
  {t:'13.00 – 14.00',n:'Perjalanan ke Solo',i:'van',c:'c4'},
  {t:'14.00 – 15.00',n:'Coffee stop',ch:['Sekutu','Loske','Nyah Lemu'],i:'coffee',c:'c5'},
@@ -272,6 +301,7 @@ ${x.d?`<p>${x.d}</p>`:''}
 ${x.ch?`<div class="chips">${x.ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
 ${x.tr?`<div class="train"><div><b>${x.tr[0]}</b><small>${x.tr[1]}</small></div><i>${x.tr[2]}</i><div><b>${x.tr[3]}</b><small>${x.tr[4]}</small></div></div>`:''}
 ${x.lk?`<a class="lk" href="${x.lk[1]}" target="_blank" rel="noopener">${x.lk[0]} <span aria-hidden="true">›</span></a>`:''}
+${x.bf?`<div class="bf">${x.bf.map(b=>`<div class="${b[4]?'warn':''}"><div class="bfh"><b>${b[0]}</b>${b[1]?`<span>${b[1]}</span>`:''}</div>${b[2]?`<small>${b[2]}</small>`:''}<p>${b[3]}</p></div>`).join('')}</div>`:''}
 ${x.rows?x.rows.map(r=>`<div class="trow"><b>${r[0]}</b><span>${r[1]}</span></div>`).join(''):''}
 </div></div></li>`;
 
