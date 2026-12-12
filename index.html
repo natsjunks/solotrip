@@ -107,6 +107,7 @@ button{font:inherit;color:inherit}
 .bfh span{font-weight:600;font-size:14px}
 .bf small{display:block;color:var(--soft);font-size:12.5px;margin-top:1px}
 .bf p{margin:5px 0 0;color:var(--ink);font-size:13px}
+.bk{display:inline-block;font-size:11.5px;font-weight:600;color:light-dark(#1f7a4a,#7ad6a3);background:light-dark(#dcf3e5,#1d3328);padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
 .lk{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:6px 12px;border-radius:999px;background:#fde1d6;color:#b8461f;font-size:13px;font-weight:600;text-decoration:none}
 .lk:focus-visible{outline:2px solid var(--acc)}
 .c1{background:#e8dcfb;color:#7346c7}.c2{background:#fde1d6;color:#d4552c}.c3{background:#d7f3e1;color:#1f9452}.c4{background:#dbe2fb;color:#4058c8}.c5{background:#fdf0cc;color:#b07b00}.c6{background:#d6eff5;color:#1b86a0}.c7{background:#fadbe6;color:#c43c6e}
@@ -239,22 +240,22 @@ const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const BF19=[
  ['Menu 1','Nasi Goreng Atsiri','Fruit salad · Orange carrot honeydew','Iwan, Marceline, Ronald, Audrey, Panji, Natasha, Rendha'],
  ['Menu 2','Ginger Cucumber Smoothie','Honey crepe · Orange carrot honeydew','Adinda, Jerome, Dylan (tanpa smoothie), Inez, Adam (simple syrup pisah)'],
- ['Menu 3','Garlic Shrimp Poke Bowl','Calamansi chia pudding · Orange carrot honeydew','Lucky, Alice, Laluna, Cima (simple syrup pisah)'],
+ ['Menu 3','Garlic Shrimp Poke Bowl','Calamansi chia pudding · Orange carrot honeydew','Lucky, Alice, Laluna, Cima (simple syrup pisah), Hari'],
  ['Roti sendiri','','','Oreio, Naiara'],
- ['Belum pilih','','','Nikasius, Hari',1]];
+ ['Belum pilih','','','Nikasius',1]];
 const BF20=[
- ['Menu 1','Nasi Rawon','Sliced fruits · Pineapple applemint','Iwan, Alice, Ronald, Audrey (buah diganti chia pudding), Panji, Rendha'],
+ ['Menu 1','Nasi Rawon','Sliced fruits · Pineapple applemint','Iwan, Alice, Ronald, Audrey (buah diganti chia pudding), Panji, Rendha, Hari'],
  ['Menu 2','Avocado Smoothie','Honey crepe · Pineapple applemint','Lucky, Jerome, Dylan (tanpa smoothie), Marceline, Inez, Natasha, Adam (simple syrup pisah)'],
  ['Menu 3','Vegan Poke Bowl','Carrot cake chia pudding · Pineapple applemint','Adinda, Laluna, Cima (simple syrup pisah)'],
  ['Roti sendiri','','','Oreio, Naiara'],
- ['Belum pilih','','','Nikasius, Hari',1]];
+ ['Belum pilih','','','Nikasius',1]];
 const days=[
 {id:'hari-1',h:'Jumat, 18 Des',s:'Jakarta → Solo → Tawangmangu',items:[
  {t:'05.30 – 05.45',n:'Standby di Stasiun Gambir',d:'Rombongan kereta kumpul. Nat, Hari &amp; Rendha berangkat naik mobil.',i:'pin',c:'c1',k:1},
  {t:'06.10 – 13.32',n:'Kereta Argo Semeru',i:'train',c:'c1',k:1,tr:['06.10','Gambir, Jakarta','± 7 jam 22 mnt','13.32','Solo Balapan']},
  {t:'13.32 – 13.50',n:'Pickup di Solo Balapan',d:'2 Hiace standby di stasiun.',rows:[['Hiace 1 · 7 orang','AD 7188 FF'],['Hiace 2 · 8 orang','B 7248 VDA']],i:'van',c:'c4'},
- {t:'Sebelum lunch',n:'Ambil pesanan Roti Prestasi',d:'Rombongan mobil: Natasha, Hari &amp; Rendha mampir dulu sebelum gabung makan siang.',i:'bag',c:'c7'},
- {t:'14.00 – 14.45',n:'Makan siang',d:'Nini Thowong',i:'food',c:'c2'},
+ {t:'Sebelum lunch',n:'Ambil pesanan Roti Prestasi',bk:'sudah dipesan',d:'Atas nama Cepi. Diambil tim mobil (Natasha, Hari &amp; Rendha) sebelum gabung makan siang.',i:'bag',c:'c7'},
+ {t:'14.00 – 14.45',n:'Makan siang',bk:1,d:'Nini Thowong. Sudah book &amp; DP atas nama Natasha Clairine.',i:'food',c:'c2'},
  {t:'14.45 – 15.30',n:'Coffee stop',ch:['Loske','Sekutu','Nyah Lemu'],i:'coffee',c:'c5'},
  {t:'15.30 – 16.30',n:'Perjalanan ke Rumah Atsiri',d:'Tawangmangu',i:'van',c:'c4'},
  {t:'18.00 – 20.00',n:'Dinner di Rumah Atsiri',d:'Nasi liwet sebakul + menu à la carte Atsiri.',i:'food',c:'c2'},
@@ -264,7 +265,7 @@ const days=[
  {t:'09.45 – 11.15',n:'Garden &amp; museum tour',d:'Anak-anak bisa ikut tur atau dibawa ke workshop, bebas pilih. Bayar masing-masing:',rows:[['Garden tour','Rp25.000'],['Museum','Rp38.500'],['Rumah Atsiri Class (workshop)','Rp125.000']],i:'leaf',c:'c3'},
  {t:'11.15 – 11.30',n:'Ke Atsiri Jawa',d:'Shuttle mobil bolak-balik.',i:'van',c:'c4'},
  {t:'11.45 – 12.30',n:'Lunch tata tumpeng',d:'Di Atsiri Jawa. Anak-anak menu terpisah (à la carte).',i:'food',c:'c2'},
- {t:'12.30 – 15.00',n:'Aktivitas Atsiri Jawa',o:'opsional',ch:['Herbal tea workshop','Racik raksi','Ngecanting','Beksan / yoga Jawa','Pijit','Bengong','Berenang'],d:'Detail &amp; harga ada di tab Aktivitas. <strong>Pijit</strong> maks. 4 orang: Alice, Bedjo, Audrey, Rendha. <strong>Berenang:</strong> airnya dingin banget, bawa baju renang.',i:'leaf',c:'c3'},
+ {t:'12.30 – 15.00',n:'Aktivitas Atsiri Jawa',o:'opsional',ch:['Herbal tea workshop','Racik raksi','Ngecanting','Beksan / yoga Jawa','Pijit','Bengong','Berenang'],d:'Detail &amp; harga ada di tab Aktivitas. <strong>Pijit sudah dibook 4 orang jam 13.00</strong>, nama final menyusul (rencana: Alice, Bedjo, Audrey, Rendha). <strong>Berenang:</strong> airnya dingin banget, bawa baju renang.',i:'leaf',c:'c3'},
  {t:'15.00 – 15.20',n:'Kembali ke Rumah Atsiri',d:'Shuttle per kloter.',i:'van',c:'c4'},
  {t:'15.30 – 16.00',n:'Artsiri Space',d:'Pameran Tableaux Volatile. Bayar masing-masing:',rows:[['Tiket masuk','Rp45.000']],i:'art',c:'c7'},
  {t:'16.00 – 18.00',n:'Free time',d:'Bisa dipakai pijit kloter 2 di Rumah Atsiri.',i:'sun',c:'c6'},
@@ -277,7 +278,7 @@ const days=[
  {t:'11.00 – 11.45',n:'Jalan ke tempat makan siang',d:'Naik Hiace dari Rumah Atsiri.',rows:[['Hiace 1 · 7 orang','AD 7188 FF'],['Hiace 2 · 8 orang','AB 7036 NN']],i:'van',c:'c4'},
  {t:'11.45 – 13.00',n:'Lunch',d:'Ayam Goreng Mbak Mul, Karanganyar',i:'food',c:'c2'},
  {t:'13.00 – 14.00',n:'Perjalanan ke Solo',i:'van',c:'c4'},
- {t:'14.00 – 15.00',n:'Coffee stop',ch:['Sekutu','Loske','Nyah Lemu'],i:'coffee',c:'c5'},
+ {t:'14.00 – 15.00',n:'Coffee stop',bk:1,d:'Sekutu Rumah Karya, dekat Ayom, mampir sebelum check-in. Ruangan AC lantai 1 sudah dibook atas nama Natasha Clairine.',i:'coffee',c:'c5'},
  {t:'15.00 – 15.30',n:'Check-in Ayom Java Village',i:'bed',c:'c6',k:1},
  {t:'15.30 – 18.00',n:'Free time',d:'Bengong, nongkrong.',i:'sun',c:'c6'},
  {t:'18.00 – 20.00',n:'Dinner',ch:['Take away, makan di villa','Dinner out: Bestik Pak Pur'],i:'food',c:'c2'},
@@ -296,7 +297,7 @@ const days=[
 ];
 
 const card=x=>`<li${x.k?' class="key"':''}><div class="card"><div class="ic ${x.c}">${svg(x.i)}</div><div>
-<div class="hd"><h3>${x.n}${x.o?`<span class="opt">${x.o}</span>`:''}</h3><time>${x.t}</time></div>
+<div class="hd"><h3>${x.n}${x.o?`<span class="opt">${x.o}</span>`:''}${x.bk?`<span class="bk">${x.bk===1?'sudah dibook':x.bk}</span>`:''}</h3><time>${x.t}</time></div>
 ${x.d?`<p>${x.d}</p>`:''}
 ${x.ch?`<div class="chips">${x.ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
 ${x.tr?`<div class="train"><div><b>${x.tr[0]}</b><small>${x.tr[1]}</small></div><i>${x.tr[2]}</i><div><b>${x.tr[3]}</b><small>${x.tr[4]}</small></div></div>`:''}
