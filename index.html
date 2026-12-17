@@ -108,6 +108,8 @@ button{font:inherit;color:inherit}
 .bf small{display:block;color:var(--soft);font-size:12.5px;margin-top:1px}
 .bf p{margin:5px 0 0;color:var(--ink);font-size:13px}
 .bk{display:inline-block;font-size:11.5px;font-weight:600;color:light-dark(#1f7a4a,#7ad6a3);background:light-dark(#dcf3e5,#1d3328);padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.lks{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px}
+.lks .lk{margin-top:0}
 .lk{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:6px 12px;border-radius:999px;background:#fde1d6;color:#b8461f;font-size:13px;font-weight:600;text-decoration:none}
 .lk:focus-visible{outline:2px solid var(--acc)}
 .c1{background:#e8dcfb;color:#7346c7}.c2{background:#fde1d6;color:#d4552c}.c3{background:#d7f3e1;color:#1f9452}.c4{background:#dbe2fb;color:#4058c8}.c5{background:#fdf0cc;color:#b07b00}.c6{background:#d6eff5;color:#1b86a0}.c7{background:#fadbe6;color:#c43c6e}
@@ -263,7 +265,7 @@ const days=[
 {id:'hari-1',h:'Jumat, 18 Des',s:'Jakarta → Solo → Tawangmangu',items:[
  {t:'05.30 – 05.45',n:'Standby di Stasiun Gambir',d:'Rombongan kereta kumpul. Nat, Hari &amp; Rendha berangkat naik mobil.',i:'pin',c:'c1',k:1},
  {t:'06.10 – 13.32',n:'Kereta Argo Semeru',i:'train',c:'c1',k:1,tr:['06.10','Gambir, Jakarta','± 7 jam 22 mnt','13.32','Solo Balapan']},
- {t:'13.32 – 13.50',n:'Pickup di Solo Balapan',d:'2 Hiace standby di stasiun. Adam &amp; Cima datang naik kereta dari Jogja dan ikut Hiace dari sini.',rows:[['Hiace 1 · 7 orang','AD 7188 FF'],['Hiace 2 · 8 orang','B 7248 VDA']],i:'van',c:'c4'},
+ {t:'13.32 – 13.50',n:'Pickup di Solo Balapan',lk:[['WhatsApp Mas Irul, driver Hiace 1 (0895 3211 22775)','https://wa.me/62895321122775'],['WhatsApp Fikar, driver Hiace 2 (0896 8903 1807)','https://wa.me/6289689031807']],d:'2 Hiace standby di stasiun. Adam &amp; Cima datang naik kereta dari Jogja dan ikut Hiace dari sini.',rows:[['Hiace 1 · 7 orang','AD 7188 FF'],['Hiace 2 · 8 orang','B 7248 VDA']],i:'van',c:'c4'},
  {t:'Sebelum lunch',n:'Ambil pesanan Roti Prestasi',bk:'sudah dipesan',d:'Atas nama Cepi. Diambil tim mobil (Natasha, Hari &amp; Rendha) sebelum gabung makan siang.',i:'bag',c:'c7'},
  {t:'14.00 – 14.45',n:'Makan siang',bk:1,d:'Nini Thowong. Sudah book &amp; DP atas nama Natasha Clairine.',i:'food',c:'c2'},
  {t:'14.45 – 15.30',n:'Coffee stop',ch:['Loske','Sekutu','Nyah Lemu'],i:'coffee',c:'c5'},
@@ -285,7 +287,7 @@ const days=[
  {t:'06.00 – 07.00',n:'Morning trekking',d:'Cepi + anak-anak &amp; yang mau ikut. Jangan lupa pakai sepatu.',i:'boot',c:'c3'},
  {t:'08.30 – 09.30',n:'Breakfast',o:'opsional',d:'Menu sudah dipilih, cek pilihanmu.',bf:BF20,i:'food',c:'c2'},
  {t:'10.00 – 11.00',n:'Foto-foto, shopping, checkout',i:'bag',c:'c7'},
- {t:'11.00 – 11.45',n:'Jalan ke tempat makan siang',d:'Naik Hiace dari Rumah Atsiri. Adam &amp; Cima ikut Hiace, lalu lanjut kereta balik ke Jogja.',rows:[['Hiace 1 · 7 orang','AD 7188 FF'],['Hiace 2 · 8 orang','AD 7746 A']],i:'van',c:'c4'},
+ {t:'11.00 – 11.45',n:'Jalan ke tempat makan siang',lk:['WhatsApp Mas Irul, driver Hiace 1 (0895 3211 22775)','https://wa.me/62895321122775'],d:'Naik Hiace dari Rumah Atsiri. Adam &amp; Cima ikut Hiace, lalu lanjut kereta balik ke Jogja.',rows:[['Hiace 1 · 7 orang','AD 7188 FF'],['Hiace 2 · 8 orang','AD 7746 A']],i:'van',c:'c4'},
  {t:'11.45 – 13.00',n:'Lunch',d:'Ayam Goreng Mbak Mul, Karanganyar',i:'food',c:'c2'},
  {t:'13.00 – 14.00',n:'Perjalanan ke Solo',i:'van',c:'c4'},
  {t:'14.00 – 15.00',n:'Coffee stop',bk:1,d:'Sekutu Rumah Karya, dekat Ayom, mampir sebelum check-in. Ruangan AC lantai 1 sudah dibook atas nama Natasha Clairine.',i:'coffee',c:'c5'},
@@ -311,9 +313,9 @@ const card=x=>`<li${x.k?' class="key"':''}><div class="card"><div class="ic ${x.
 ${x.d?`<p>${x.d}</p>`:''}
 ${x.ch?`<div class="chips">${x.ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
 ${x.tr?`<div class="train"><div><b>${x.tr[0]}</b><small>${x.tr[1]}</small></div><i>${x.tr[2]}</i><div><b>${x.tr[3]}</b><small>${x.tr[4]}</small></div></div>`:''}
-${x.lk?`<a class="lk" href="${x.lk[1]}" target="_blank" rel="noopener">${x.lk[0]} <span aria-hidden="true">›</span></a>`:''}
 ${x.bf?`<div class="bf">${x.bf.map(b=>`<div class="${b[4]?'warn':''}"><div class="bfh"><b>${b[0]}</b>${b[1]?`<span>${b[1]}</span>`:''}</div>${b[2]?`<small>${b[2]}</small>`:''}<p>${b[3]}</p></div>`).join('')}</div>`:''}
 ${x.rows?x.rows.map(r=>`<div class="trow"><b>${r[0]}</b><span>${r[1]}</span></div>`).join(''):''}
+${x.lk?`<div class="lks">${(Array.isArray(x.lk[0])?x.lk:[x.lk]).map(l=>`<a class="lk" href="${l[1]}" target="_blank" rel="noopener">${l[0]} <span aria-hidden="true">›</span></a>`).join('')}</div>`:''}
 </div></div></li>`;
 
 document.getElementById('days').innerHTML=days.map(d=>`<section class="view" id="v-${d.id}" aria-label="${d.h}"><div class="vh"><h2>${d.h}</h2><span>${d.s}</span></div><ol class="tl">${d.items.map(card).join('')}</ol></section>`).join('');
