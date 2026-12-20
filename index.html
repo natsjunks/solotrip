@@ -165,7 +165,7 @@ button{font:inherit;color:inherit}
 <section class="view" id="v-aktivitas" aria-label="Aktivitas">
   <div class="vh"><h2>Pilihan aktivitas</h2><span>jadwal Desember 2026</span></div>
 
-  <h3 class="sec">Di Atsiri Jawa · Sab 19 Des, 12.30 – 15.00</h3>
+  <h3 class="sec">Di Atsiri Jawa · Sab 19 Des, 12.30 – 16.00</h3>
   <div class="box"><ul class="acts" id="aj"></ul>
     <p class="note">Beberapa aktivitas minimal 2 orang. Harga per orang.</p></div>
 
@@ -178,7 +178,7 @@ button{font:inherit;color:inherit}
   <div class="box"><ul class="acts">
     <li><div><b>Garden tour</b><small>Sab 19 Des, 09.45</small></div><span>Rp25rb</span></li>
     <li><div><b>Museum</b><small>Sab 19 Des, 09.45</small></div><span>Rp38,5rb</span></li>
-    <li><div><b>Artsiri Space</b><small>Sab 19 Des, 15.30</small></div><span>Rp45rb</span></li>
+    <li><div><b>Artsiri Space</b><small>Min 20 Des, 09.30</small></div><span>Rp45rb</span></li>
   </ul></div>
 
   <h3 class="sec">Di Rumah Atsiri · Rumah Atsiri Class</h3>
@@ -277,22 +277,22 @@ const days=[
  {t:'09.45 – 11.15',n:'Garden &amp; museum tour',d:'Anak-anak bisa ikut tur atau dibawa ke workshop, bebas pilih. Bayar masing-masing:',rows:[['Garden tour','Rp25.000'],['Museum','Rp38.500'],['Rumah Atsiri Class (workshop)','Rp125.000']],i:'leaf',c:'c3'},
  {t:'11.15 – 11.30',n:'Ke Atsiri Jawa',d:'Shuttle mobil bolak-balik.',i:'van',c:'c4'},
  {t:'11.45 – 12.30',n:'Lunch tata tumpeng',d:'Di Atsiri Jawa. Anak-anak menu terpisah (à la carte).',i:'food',c:'c2'},
- {t:'12.30 – 15.00',n:'Aktivitas Atsiri Jawa',o:'opsional',ch:['Herbal tea workshop','Racik raksi','Ngecanting','Beksan / yoga Jawa','Pijit','Bengong','Berenang'],d:'Detail &amp; harga ada di tab Aktivitas. <strong>Pijit sudah dibook 4 orang jam 13.00</strong>, nama final menyusul (rencana: Alice, Bedjo, Audrey, Rendha). <strong>Berenang:</strong> airnya dingin banget, bawa baju renang.',i:'leaf',c:'c3'},
- {t:'15.00 – 15.20',n:'Kembali ke Rumah Atsiri',d:'Shuttle per kloter.',i:'van',c:'c4'},
- {t:'15.30 – 16.00',n:'Artsiri Space',d:'Pameran Tableaux Volatile. Bayar masing-masing:',rows:[['Tiket masuk','Rp45.000']],i:'art',c:'c7'},
- {t:'16.00 – 18.00',n:'Free time',d:'Bisa dipakai pijit kloter 2 di Rumah Atsiri.',i:'sun',c:'c6'},
- {t:'18.30 – 20.00',n:'Birthday &amp; Christmas dinner',d:'BBQ, tukar kado, games. Bawa 1 kado, budget maks. Rp200 ribu, tidak boleh makanan.',i:'gift',c:'c7',k:1},
- {t:'20.00',n:'Free time &amp; istirahat',d:'<strong>Supper opsional:</strong> Warung Marem Sari.',i:'moon',c:'c6'}]},
+ {t:'12.30 – 16.00',n:'Aktivitas Atsiri Jawa',o:'opsional',ch:['Herbal tea workshop','Racik raksi','Ngecanting','Beksan / yoga Jawa','Pijit','Bengong','Berenang'],d:'Detail &amp; harga ada di tab Aktivitas. <strong>Pijit sudah dibook 4 orang jam 13.00</strong>, nama final menyusul (rencana: Alice, Bedjo, Audrey, Rendha). <strong>Berenang:</strong> airnya dingin banget, bawa baju renang.',i:'leaf',c:'c3'},
+ {t:'16.00',n:'Kembali ke Rumah Atsiri',d:'Shuttle per kloter.',i:'van',c:'c4'},
+ {t:'16.00 – 18.30',n:'Free time',d:'Istirahat dan siap-siap dinner.',i:'sun',c:'c6'},
+ {t:'18.30 – 22.00',n:'Birthday &amp; Christmas dinner',d:'BBQ, tukar kado, games. Bawa 1 kado, budget maks. Rp200 ribu, tidak boleh makanan.',i:'gift',c:'c7',k:1},
+ {t:'22.00',n:'Free time &amp; istirahat',d:'<strong>Supper opsional:</strong> Warung Marem Sari.',i:'moon',c:'c6'}]},
 {id:'hari-3',h:'Minggu, 20 Des',s:'Checkout Atsiri → Solo',items:[
  {t:'06.00 – 07.00',n:'Morning trekking',d:'Cepi + anak-anak &amp; yang mau ikut. Jangan lupa pakai sepatu.',i:'boot',c:'c3'},
  {t:'08.30 – 09.30',n:'Breakfast',o:'opsional',d:'Menu sudah dipilih, cek pilihanmu.',bf:BF20,i:'food',c:'c2'},
+ {t:'09.30 – 10.00',n:'Artsiri Space',d:'Pameran Tableaux Volatile, pindahan dari jadwal kemarin. Bayar masing-masing:',rows:[['Tiket masuk','Rp45.000']],i:'art',c:'c7'},
  {t:'10.00 – 11.00',n:'Foto-foto, shopping, checkout',i:'bag',c:'c7'},
- {t:'11.00 – 11.45',n:'Jalan ke tempat makan siang',lk:['WhatsApp Mas Irul, driver Hiace 1 (0895 3211 22775)','https://wa.me/62895321122775'],d:'Naik Hiace dari Rumah Atsiri. Adam &amp; Cima ikut Hiace, lalu lanjut kereta balik ke Jogja.',rows:[['Hiace 1 · 7 orang','AD 7188 FF'],['Hiace 2 · 8 orang','AD 7746 A']],i:'van',c:'c4'},
+ {t:'11.00 – 11.45',n:'Jalan ke tempat makan siang',lk:[['WhatsApp Mas Irul, driver Hiace 1 (0895 3211 22775)','https://wa.me/62895321122775'],['WhatsApp Rizky, driver Hiace 2 (0858 9160 1948)','https://wa.me/6285891601948']],d:'Naik Hiace dari Rumah Atsiri. Adam &amp; Cima ikut Hiace, lalu lanjut kereta balik ke Jogja.',rows:[['Hiace 1 · 7 orang','AD 7188 FF'],['Hiace 2 · 8 orang','AD 7746 A']],i:'van',c:'c4'},
  {t:'11.45 – 13.00',n:'Lunch',d:'Ayam Goreng Mbak Mul, Karanganyar',i:'food',c:'c2'},
- {t:'13.00 – 14.00',n:'Perjalanan ke Solo',i:'van',c:'c4'},
- {t:'14.00 – 15.00',n:'Coffee stop',bk:1,d:'Sekutu Rumah Karya, dekat Ayom, mampir sebelum check-in. Ruangan AC lantai 1 sudah dibook atas nama Natasha Clairine.',i:'coffee',c:'c5'},
- {t:'15.00 – 15.30',n:'Check-in Ayom Java Village',i:'bed',c:'c6',k:1},
- {t:'15.30 – 18.00',n:'Free time',d:'Bengong, nongkrong.',i:'sun',c:'c6'},
+ {t:'13.00 – 14.30',n:'Perjalanan ke Solo',i:'van',c:'c4'},
+ {t:'14.30 – 15.30',n:'Coffee stop',bk:1,d:'Sekutu Rumah Karya, dekat Ayom, mampir sebelum check-in. Ruangan AC lantai 1 sudah dibook atas nama Natasha Clairine.',i:'coffee',c:'c5'},
+ {t:'15.30 – 16.00',n:'Check-in Ayom Java Village',i:'bed',c:'c6',k:1},
+ {t:'16.00 – 18.00',n:'Free time',d:'Bengong, nongkrong.',i:'sun',c:'c6'},
  {t:'18.00 – 20.00',n:'Dinner',ch:['Take away, makan di villa','Dinner out: Bestik Pak Pur'],i:'food',c:'c2'},
  {t:'Malam',n:'Supper',o:'opsional',d:'Bakmi Jowo Bu Citro',i:'moon',c:'c6'}]},
 {id:'hari-4',h:'Senin, 21 Des',s:'Day trip Jogja atau kulineran Solo',items:[
