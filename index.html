@@ -221,7 +221,7 @@ button{font:inherit;color:inherit}
     <h3>Info kereta</h3>
     <p>Rangkuman semua kereta di trip ini.</p>
     <div id="trains"></div>
-    <p class="foot">Siapkan KTP/identitas untuk boarding. Untuk 21 Des, jadwal masih opsi, cek lagi di aplikasi Access by KAI sebelum pesan.</p>
+    <p class="foot">Siapkan KTP/identitas untuk boarding.</p>
   </div>
 </section>
 
@@ -295,11 +295,15 @@ const days=[
  {t:'16.00 – 18.00',n:'Free time',d:'Bengong, nongkrong.',i:'sun',c:'c6'},
  {t:'18.00 – 20.00',n:'Dinner',ch:['Take away, makan di villa','Dinner out: Bestik Pak Pur'],i:'food',c:'c2'},
  {t:'Malam',n:'Supper',o:'opsional',d:'Bakmi Jowo Bu Citro',i:'moon',c:'c6'}]},
-{id:'hari-4',h:'Senin, 21 Des',s:'Day trip Jogja atau kulineran Solo',items:[
- {t:'09.00 – 10.00',n:'In-room breakfast &amp; siap-siap',i:'food',c:'c2'},
- {t:'Pagi',n:'Berangkat ke Jogja',o:'opsional',d:'Dari Solo Balapan, pilih salah satu:',rows:[['10.40','KA Mataram'],['11.22','KA Sancaka']],i:'train',c:'c1'},
- {t:'Sore',n:'Balik ke Solo',o:'opsional',d:'Dari Stasiun Yogyakarta, pilih salah satu:',rows:[['15.57','KA Lodaya (tambahan)'],['16.26','KA Malabar'],['17.00','KA Sancaka']],i:'train',c:'c1'},
- {t:'Seharian',n:'Kulineran di Solo',o:'opsional',d:'Kalau tidak ke Jogja, jalan-jalan kuliner di Solo. Pilih dari rekomendasi Mba Ade:',lk:['Rekomendasi makanan Mba Ade','https://maps.app.goo.gl/AmDPDoKMFa4uVCKw7?g_st=iw'],i:'food',c:'c2'}]},
+{id:'hari-4',h:'Senin, 21 Des',s:'Jalan-jalan di Solo',items:[
+ {t:'08.00',n:'Breakfast nasi berkat',bk:'sudah dipesan',d:'Sudah dipesan Nat, diantar GoJek ke Ayom jam 8 pagi. Habis itu siap-siap, berangkat supaya sampai Lokananta jam 09.30.',i:'food',c:'c2'},
+ {t:'09.30 – 12.00',n:'Lokananta',d:'Sampai di Lokananta jam 09.30.',i:'pin',c:'c1',k:1},
+ {t:'12.00',n:'Jalan ke Pracima',i:'van',c:'c4'},
+ {t:'12.30 – 13.30',n:'Lunch di Pracima',i:'food',c:'c2'},
+ {t:'13.45 – 14.30',n:'Tur Mangkunegaran',i:'pin',c:'c1',k:1},
+ {t:'15.00 – 16.00',n:'Ngopi',o:'opsional',ch:['Nyah Lemu','Koeslan'],i:'coffee',c:'c5'},
+ {t:'16.00',n:'Balik ke Ayom',d:'Istirahat dulu sebelum dinner.',i:'bed',c:'c6'},
+ {t:'18.00',n:'Berangkat dinner dari Ayom',ch:['Sabar Menanti','Adem Ayem'],lk:['Rekomendasi makanan Mba Ade','https://maps.app.goo.gl/AmDPDoKMFa4uVCKw7?g_st=iw'],i:'food',c:'c2'}]},
 {id:'hari-5',h:'Selasa, 22 Des',s:'Checkout Ayom → pulang ke Jakarta',items:[
  {t:'08.00 – 10.00',n:'Breakfast di villa',d:'<strong>Opsional:</strong> breakfast di luar, makan soto.',i:'food',c:'c2'},
  {t:'10.30 – 11.00',n:'Packing &amp; persiapan checkout',i:'bag',c:'c7'},
@@ -331,11 +335,6 @@ document.getElementById('must').innerHTML=must.map(m=>`<li><div class="ic ${m[1]
 
 const trains=[
  ['Jum 18 Des','Argo Semeru','Gambir 06.10 → Solo Balapan 13.32','rombongan'],
- ['Sen 21 Des','Mataram','Solo Balapan 10.40 → Yogyakarta','opsi pagi'],
- ['Sen 21 Des','Sancaka','Solo Balapan 11.22 → Yogyakarta','opsi pagi'],
- ['Sen 21 Des','Lodaya (tambahan)','Yogyakarta 15.57 → Solo','opsi sore'],
- ['Sen 21 Des','Malabar','Yogyakarta 16.26 → Solo','opsi sore'],
- ['Sen 21 Des','Sancaka','Yogyakarta 17.00 → Solo','opsi sore'],
  ['Sel 22 Des','5 Argo Semeru','Solo Balapan 12.12 → Gambir 19.36','rombongan pulang']
 ];
 document.getElementById('trains').innerHTML=trains.map(t=>`<div class="trow" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>KA ${t[1]}</b><span>${t[0]} · ${t[3]}</span></div><span style="display:block;text-align:left;margin-top:2px">${t[2]}</span></div>`).join('');
